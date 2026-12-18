@@ -177,7 +177,7 @@ export class NavaraAdapter implements IMapAdapter {
     this._resizeObserver = new ResizeObserver(() => {
       const { clientWidth, clientHeight } = target;
       if (clientWidth > 0 && clientHeight > 0) {
-        this._view.resize(clientWidth, clientHeight);
+        this._view.resize(clientWidth, clientHeight, this._view.pixelRatio);
       }
     });
     this._resizeObserver.observe(target);
